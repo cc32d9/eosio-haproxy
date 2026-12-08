@@ -23,7 +23,7 @@ my $connect_string = sprintf('dbi:Pg:dbname=%s;host=%s;port=%d', $dbname, $srv_a
 my $dbh = DBI->connect($connect_string, 'HEALTHCHECK', 'HEALTHCHECK', {AutoCommit => 0, RaiseError => 1, PrintError => 0});
 bailout('Cannot connect to ' . $connect_string) unless $dbh;
 
-my $r = $dbh->selectall_arrayref('SELECT MIN(EXTRACT(SECOND FROM NOW() - block_time)) FROM sync');
+my $r = $dbh->selectall_arrayref('SELECT MIN(86400 * EXTRACT(DAY FROM NOW() - block_time) + EXTRACT(SECOND FROM NOW() - block_time)) FROM sync');
 my $diff = $r->[0][0];
 bailout('sync table is empty') unless defined($diff);
 
